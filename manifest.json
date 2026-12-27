@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "rias.translate",
+  "name": "Translate",
+  "version": "1.5.0",
+  "author": "rias",
+  "description": "English/Turkish translator: a panel in the bar and a card beside selected text, with history, a glossary, context, document translation and DeepL usage. Sends the text you translate to DeepL (with your key) or Google Translate.",
+  "kinds": ["service", "bar-widget"],
+  "entryPoints": { "service": "Service.qml", "barWidget": "BarWidget.qml" },
+  "service": { "displayName": "Translate selection", "description": "Shows the translation of the selected text beside the pointer", "defaults": {}, "schema": [] },
+  "barWidget": { "displayName": "Translate", "description": "Type or paste text to translate", "category": "Tools", "allowMultiple": false, "defaultSection": "right" }
+}
