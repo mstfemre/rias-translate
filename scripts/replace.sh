@@ -18,7 +18,8 @@ case $1 in
 copy)
   rm -rf "$keep"; mkdir "$keep"
   types=$(wl-paste --list-types 2>/dev/null)
-  for type in image/png 'text/plain;charset=utf-8' text/plain; do
+  # Copied files offer their names as plain text too: the file list goes first.
+  for type in image/png text/uri-list 'text/plain;charset=utf-8' text/plain; do
     if grep -qxF "$type" <<<"$types"; then
       printf '%s' "$type" > "$keep/type"
       timeout 2 wl-paste --no-newline --type "$type" > "$keep/data" 2>/dev/null
